@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mirakle's Marathon 2025 | Run for Cancer Care</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body, html {
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+    
+    /* Navigation */
+    nav {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 12px 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid #ff66a3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .nav-brand {
+      display: flex;
+      align-items: center;
+    }
+    
+    .nav-logo {
+      height: 80px; /* Reduced from 150px */
+      width: auto;
+      object-fit: contain;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-logo:hover {
+      transform: scale(1.05);
+    }
+    
+    .nav-links {
+      display: flex;
+      align-items: center;
+    }
+    
+    nav a {
+      color: #333;
+      text-decoration: none;
+      margin: 0 25px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1em;
+      padding: 8px 16px;
+      border-radius: 25px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    nav a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,102,163,0.2), transparent);
+      transition: left 0.5s;
+    }
+    
+    nav a:hover::before {
+      left: 100%;
+    }
+    
+    nav a:hover {
+      color: #ff66a3;
+      background: rgba(255,102,163,0.1);
+      transform: translateY(-2px);
+    }
+    
+    nav a i {
+      font-size: 1.1em;
+    }
+    
+    /* Countdown Timer */
+    .countdown-container {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 102, 163, 0.15);
+      border-radius: 25px;
+      padding: 8px 15px;
+      border: 1px solid rgba(255, 102, 163, 0.3);
+    }
+    
+    .countdown-label {
+      color: #ff66a3;
+      font-weight: 700;
+      margin-right: 10px;
+      font-size: 0.9em;
+    }
+    
+    .countdown-timer {
+      display: flex;
+      gap: 5px;
+    }
+    
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 40px;
+    }
+    
+    .countdown-value {
+      background: linear-gradient(135deg, #ff66a3, #8a4cbf);
+      color: white;
+      padding: 5px;
+      border-radius: 5px;
+      font-weight: 900;
+      font-size: 1.1em;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+    
+    .countdown-label-small {
+      color: #ff66a3;
+      font-size: 0.7em;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+    
+    /* Page Content */
+    .page {
+      display: none;
+      min-height: calc(100vh - 100px);
+    }
+    
+    .page.active {
+      display: block;
+    }
+    
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), url('image.png') no-repeat center center/cover;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      color: #333;
+      padding: 20px;
+    }
+    
+    .hero-content {
+      max-width: 800px;
+      padding: 0 20px;
+      z-index: 1;
+    }
+    
+    .hero-logo-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .hero-logo {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+      padding: 15px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      animation: pulse 2s infinite;
+      border: 3px solid #ff66a3;
+    }
+    
+    .side-logo {
+      width: 180px;
+      height: 180px;
+      object-fit: contain;
+      padding: 18px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border: 3px solid #ff66a3;
+      animation: pulse 2s infinite 0.5s;
+    }
+    
+    .side-logo:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      border-color: #8a4cbf;
+    }
+    
+    .hero h1 {
+      font-size: 3.5em;
+      text-transform: uppercase;
+      font-weight: 900;
+      margin-bottom: 25px;
+      animation: slideDown 1s ease-in-out;
+      background: linear-gradient(45deg, #ff66a3, #ff99c2, #ff66a3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1.5px;
+    }
+    
+    .hero p {
+      font-size: 1.4em;
+      margin-bottom: 35px;
+      animation: fadeIn 2s ease-in-out;
+      font-weight: 800;
+      line-height: 1.7;
+      letter-spacing: 0.5px;
+      color: #8a4cbf;
+    }
+    
+    .btn {
+      background: linear-gradient(135deg, #ff66a3, #8a4cbf);
+      color: white;
+      padding: 18px 45px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.2em;
+      cursor: pointer;
+      font-weight: 900;
+      transition: all 0.4s ease;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 10px 30px rgba(255,102,163,0.4);
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 1.2px;
+      border: 2px solid rgba(255,255,255,0.7);
+    }
+    
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+    
+    .btn:hover::before {
+      left: 100%;
+    }
+    
+    .btn:hover {
+      background: linear-gradient(135deg, #8a4cbf, #ff66a3);
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 40px rgba(255,102,163,0.6);
+    }
+    
+    /* Content Sections */
+    section {
+      padding: 80px 20px;
+      position: relative;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    
+    .section-title h2 {
+      font-size: 3em;
+      color: #ff66a3;
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+      font-weight: 900;
+      background: linear-gradient(45deg, #ff66a3, #ff99c2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(135deg, #ff66a3, #8a4cbf);
+      border-radius: 2px;
+    }
+    
+    .section-title p {
+      font-size: 1.4em;
+      color: #8a4cbf;
+      max-width: 700px;
+      margin: 0 auto;
+      font-weight: 700;
+    }
+    
+    /* Background for all pages - Lighter shades */
+    #home {
+      background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('image.png') no-repeat center center/cover;
+    }
+    
+    #about {
+      background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('image2.png') no-repeat center center/cover fixed;
+    }
+    
+    #sponsors {
+      background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('image.png') no-repeat center center/cover fixed;
+    }
+    
+    #contact {
+      background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('image2.png') no-repeat center center/cover fixed;
+    }
+    
+    /* Content sections with lighter backgrounds */
+    .about,
+    .sponsors,
+    .contact {
+      background: transparent;
+    }
+    
+    /* About Section */
+    .about {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .content-box {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 25px;
+      border-radius: 15px;
+      margin: 20px 0;
+      border: 2px solid rgba(255, 102, 163, 0.3);
+      color: #8a4cbf;
+      font-weight: 700;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .content-box p {
+      font-weight: 700;
+      font-size: 1.2em;
+    }
+    
+    .content-box strong {
+      color: #ff66a3;
+    }
+    
+    .category-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin: 25px 0;
+    }
+    
+    .category-item {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 25px;
+      border-radius: 15px;
+      flex: 1;
+      min-width: 160px;
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255, 102, 163, 0.3);
+      color: #8a4cbf;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .category-item:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(255, 102, 163, 0.6);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .category-item h4 {
+      color: #ff66a3;
+      margin-bottom: 10px;
+      font-size: 1.5em;
+      font-weight: 900;
+    }
+    
+    .category-item p {
+      font-weight: 700;
+      font-size: 1.1em;
+    }
+    
+    /* Google Maps Section */
+    .route-map {
+      margin: 50px 0;
+    }
+    
+    .route-container {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 15px;
+      border: 2px solid rgba(255, 102, 163, 0.3);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .route-title {
+      text-align: center;
+      color: #ff66a3;
+      margin-bottom: 30px;
+      font-size: 2em;
+      font-weight: 900;
+    }
+    
+    /* Route Description Section */
+    .route-description {
+      margin-bottom: 30px;
+    }
+    
+    .route-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 800px;
+      margin: 0 auto 30px;
+    }
+    
+    .route-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      border-left: 4px solid #ff66a3;
+    }
+    
+    .step-number {
+      background: #ff66a3;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    
+    .step-content h4 {
+      color: #ff66a3;
+      margin-bottom: 5px;
+      font-size: 1.2em;
+    }
+    
+    .step-content p {
+      color: #8a4cbf;
+      font-weight: 600;
+    }
+    
+    .map-container {
+      width: 100%;
+      height: 500px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      border: 3px solid #ff66a3;
+      background: #f8f8f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .map-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    .map-placeholder {
+      text-align: center;
+      color: #8a4cbf;
+      padding: 20px;
+    }
+    
+    .map-placeholder i {
+      font-size: 3em;
+      margin-bottom: 15px;
+      color: #ff66a3;
+    }
+    
+    .map-placeholder p {
+      font-size: 1.1em;
+      margin-bottom: 10px;
+    }
+    
+    .route-info {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    
+    .route-detail {
+      background: rgba(255, 102, 163, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+      border: 2px dashed #ff66a3;
+    }
+    
+    .route-detail h4 {
+      color: #ff66a3;
+      margin-bottom: 8px;
+      font-size: 1.2em;
+    }
+    
+    .route-detail p {
+      color: #8a4cbf;
+      font-weight: 600;
+    }
+    
+    /* Sponsors Section */
+    .sponsors { 
+      position: relative;
+      z-index: 1;
+    }
+    
+    .sponsor-logos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin: 30px 0;
+    }
+    
+    .sponsor-logos img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    
+    .sponsor-logos img:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+      border-color: #ff66a3;
+    }
+    
+    /* Contact Section */
+    .contact { 
+      position: relative;
+      z-index: 1;
+    }
+    
+    .event-details {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 25px;
+      border-radius: 15px;
+      margin: 25px auto;
+      max-width: 550px;
+      border: 2px solid rgba(255, 102, 163, 0.3);
+      color: #8a4cbf;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .event-details h3 {
+      color: #ff66a3;
+      margin-top: 0;
+      border-bottom: 2px solid #ff66a3;
+      padding-bottom: 12px;
+      font-size: 1.7em;
+      font-weight: 900;
+    }
+    
+    .event-details p {
+      font-weight: 700;
+      font-size: 1.2em;
+    }
+    
+    .event-details strong {
+      color: #ff66a3;
+    }
+    
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin: 25px 0;
+    }
+    
+    .contact-item {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 25px;
+      border-radius: 15px;
+      flex: 1;
+      min-width: 280px;
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255, 102, 163, 0.3);
+      color: #8a4cbf;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .contact-item:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(255, 102, 163, 0.6);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .contact-item h3 {
+      color: #ff66a3;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #ff66a3;
+      padding-bottom: 8px;
+      font-weight: 900;
+    }
+    
+    .contact-item p {
+      font-weight: 700;
+      font-size: 1.1em;
+    }
+    
+    .contact-item strong {
+      color: #ff66a3;
+    }
+    
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #f8f8f8, #e8e8e8);
+      color: #333;
+      padding: 30px 20px;
+      text-align: center;
+      border-top: 3px solid #ff66a3;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .footer-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    
+    .footer-logo {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      padding: 8px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    
+    .footer-logo:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      border-color: #ff66a3;
+    }
+    
+    .copyright {
+      margin-top: 20px;
+      font-size: 1em;
+      opacity: 0.9;
+      font-weight: 700;
+      color: #8a4cbf;
+    }
+    
+    /* Animations */
+    @keyframes slideDown {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+      50% { transform: scale(1.05); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+      100% { transform: scale(1); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero h1 { 
+        font-size: 2.5em; 
+      }
+      
+      .hero p {
+        font-size: 1.2em;
+      }
+      
+      .hero-logo {
+        width: 130px;
+        height: 130px;
+      }
+      
+      .side-logo {
+        width: 140px;
+        height: 140px;
+      }
+      
+      nav {
+        flex-direction: column;
+        padding: 10px;
+      }
+      
+      .nav-brand {
+        margin-bottom: 10px;
+      }
+      
+      .nav-links {
+        margin-top: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      nav a { 
+        margin: 0 10px;
+        font-size: 0.9em;
+        padding: 6px 12px;
+      }
+      
+      .countdown-container {
+        margin-top: 10px;
+      }
+      
+      .sponsor-logos img {
+        width: 90px;
+        height: 90px;
+      }
+      
+      .category-item {
+        min-width: 140px;
+      }
+      
+      .contact-item {
+        min-width: 100%;
+      }
+      
+      .section-title h2 {
+        font-size: 2.3em;
+      }
+      
+      .map-container {
+        height: 400px;
+      }
+      
+      .route-step {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2em;
+      }
+      
+      .hero p {
+        font-size: 1em;
+      }
+      
+      .hero-logo-container {
+        flex-direction: column;
+        gap: 20px;
+      }
+      
+      .hero-logo {
+        width: 120px;
+        height: 120px;
+      }
+      
+      .side-logo {
+        width: 90px;
+        height: 120px;
+      }
+      
+      .nav-logo {
+        height: 60px; /* Adjusted for mobile */
+      }
+      
+      nav a {
+        margin: 0 5px;
+        font-size: 0.8em;
+        padding: 5px 10px;
+      }
+      
+      .countdown-container {
+        padding: 6px 10px;
+      }
+      
+      .countdown-item {
+        min-width: 35px;
+      }
+      
+      .countdown-value {
+        font-size: 1em;
+      }
+      
+      .countdown-label {
+        font-size: 0.8em;
+      }
+      
+      .section-title h2 {
+        font-size: 2em;
+      }
+      
+      .map-container {
+        height: 300px;
+      }
+      
+      .route-info {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-brand">
+      <img src="logo8.png" alt="Mirakle's Marathon" class="nav-logo">
+    </div>
+    
+    <div class="nav-links">
+      <a href="#" onclick="showPage('home')"><i class="fas fa-home"></i> Home</a>
+      <a href="#" onclick="showPage('about')"><i class="fas fa-info-circle"></i> About</a>
+      <a href="#" onclick="showPage('sponsors')"><i class="fas fa-handshake"></i> Sponsors</a>
+      <a href="#" onclick="showPage('contact')"><i class="fas fa-phone-alt"></i> Contact</a>
+    </div>
+    
+    <!-- Countdown Timer -->
+    <div class="countdown-container">
+      <div class="countdown-label">Event In:</div>
+      <div class="countdown-timer">
+        <div class="countdown-item">
+          <div class="countdown-value" id="days">00</div>
+          <div class="countdown-label-small">Days</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-value" id="hours">00</div>
+          <div class="countdown-label-small">Hours</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-value" id="minutes">00</div>
+          <div class="countdown-label-small">Mins</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-value" id="seconds">00</div>
+          <div class="countdown-label-small">Secs</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Home Page -->
+  <div id="home" class="page active">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-logo-container">
+          <img src="logo6.png" alt="Logo 6" class="side-logo">
+          <img src="logo4.png" alt="Shakthi Group" class="hero-logo">
+          <img src="logo7.png" alt="Logo 7" class="side-logo">
+        </div>
+        
+        <h1>MIRAKLE'S MARATHON 2025</h1>
+        <p>RUN FOR CANCER CARE — FROM PAIN TO POWER</p>
+        <p>JOIN THOUSANDS OF RUNNERS UNITING FOR A MISSION — TO SPREAD HOPE, AWARENESS, AND SUPPORT FOR CANCER CARE</p>
+        <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=CM6lTXfigEWzOHzxtefjupNeGAGwQAtOi3a1OYw18ZZURTEyUVpIRDU2UjRRWklPNFo4N1pPVjRVNS4u&origin=QRCode" class="btn" target="_blank">REGISTER NOW</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- About Page -->
+  <div id="about" class="page">
+    <section class="about">
+      <div class="container">
+        <div class="section-title">
+          <h2>About the Event</h2>
+          <p>Join us for a meaningful run to support cancer care and spread awareness</p>
+        </div>
+        
+        <div class="content-box">
+          <p><strong>Entry Fee:</strong> ₹300 per participant</p>
+        </div>
+        
+        <h3 style="text-align: center; margin: 30px 0 20px; color: #ff66a3; font-weight: 900; font-size: 1.8em;">🏃 Event Categories</h3>
+        <div class="category-grid">
+          <div class="category-item">
+            <h4>10 km</h4>
+            <p>Open Men & Women (18+)</p>
+          </div>
+          <div class="category-item">
+            <h4>5 km</h4>
+            <p>Boys & Girls (Below 18 years)</p>
+          </div>
+          <div class="category-item">
+            <h4>2 km</h4>
+            <p>Kids Run</p>
+          </div>
+          <div class="category-item">
+            <h4>10 km Veteran</h4>
+            <p>Men & Women (45+)</p>
+          </div>
+        </div>
+        
+        <!-- Google Maps Section -->
+        <div class="route-map">
+          <div class="route-container">
+            <h3 class="route-title">📍 Marathon Route - Pollachi</h3>
+            
+            <!-- Route Description Above Map -->
+            <div class="route-description">
+              <div class="route-steps">
+                <div class="route-step">
+                  <div class="step-number">1</div>
+                  <div class="step-content">
+                    <h4>Start Point</h4>
+                    <p>MCET Ground, Udumalai Road, Pollachi</p>
+                  </div>
+                </div>
+                <div class="route-step">
+                  <div class="step-number">2</div>
+                  <div class="step-content">
+                    <h4>First Leg</h4>
+                    <p>From MCET Ground to Thermutti</p>
+                  </div>
+                </div>
+                <div class="route-step">
+                  <div class="step-number">3</div>
+                  <div class="step-content">
+                    <h4>Second Leg</h4>
+                    <p>From Thermutti to Gandhi Selai</p>
+                  </div>
+                </div>
+                <div class="route-step">
+                  <div class="step-number">4</div>
+                  <div class="step-content">
+                    <h4>U-Turn Point</h4>
+                    <p>U-turn at Gandhi Selai via Newscheme Road</p>
+                  </div>
+                </div>
+                <div class="route-step">
+                  <div class="step-number">5</div>
+                  <div class="step-content">
+                    <h4>Return Route</h4>
+                    <p>From Gandhi Selai back to Thermutti</p>
+                  </div>
+                </div>
+                <div class="route-step">
+                  <div class="step-number">6</div>
+                  <div class="step-content">
+                    <h4>Finish Line</h4>
+                    <p>From Thermutti back to MCET Ground (End Point)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Google Map Below Route Description -->
+            <div class="map-container">
+              <img src="logo9.png" alt="Marathon Route Map" class="route-map-image">
+            </div>
+            
+            
+        
+        <div class="content-box" style="text-align: center;">
+          <p>🏆 Prizes worth ₹2,00,000 and participation medals for all!</p>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+          <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=CM6lTXfigEWzOHzxtefjupNeGAGwQAtOi3a1OYw18ZZURTEyUVpIRDU2UjRRWklPNFo4N1pPVjRVNS4u&origin=QRCode" class="btn" target="_blank">REGISTER NOW</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Sponsors Page -->
+  <div id="sponsors" class="page">
+    <section class="sponsors">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Sponsors & Partners</h2>
+          <p>We thank all our sponsors and institutions for making this cause possible</p>
+        </div>
+        
+        <div class="sponsor-logos">
+          <img src="logo8.png" alt="Mirakle">
+          <img src="logo2.png" alt="NIA">
+          <img src="logo3.png" alt="MCET">
+          <img src="logo4.png" alt="Shakthi">
+          <img src="logo5.png" alt="NIA Schools">
+          
+        </div>
+        
+        <div class="content-box" style="text-align: center; margin-top: 40px;">
+          <h3>Become a Sponsor</h3>
+          <p>Join us in supporting this noble cause. Contact us to learn about sponsorship opportunities.</p>
+          <a href="#" class="btn" onclick="showPage('contact')" style="margin-top: 20px;">Contact Us</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Contact Page -->
+  <div id="contact" class="page">
+    <section class="contact">
+      <div class="container">
+        <div class="section-title">
+          <h2>Contact & Registration</h2>
+          <p>Get in touch with us for registration and more information</p>
+        </div>
+        
+        <!-- Event Details Section -->
+        <div class="event-details">
+          <h3>Event Information</h3>
+          <p><strong>Date:</strong> November 23, 2025</p>
+          <p><strong>Time:</strong> 6:00 AM</p>
+          <p><strong>Venue:</strong> NPTC - MCET Campus, Udumalai Road, Pollachi</p>
+        </div>
+        
+        <div class="contact-grid">
+          <div class="contact-item">
+            <h3>Contact Information</h3>
+            <p><strong>Call:</strong> +91 99941 19877 | +91 98659 07649</p>
+            <p><strong>Location:</strong> NPTC - MCET Campus, Udumalai Road, Pollachi - 642003</p>
+          </div>
+          <div class="contact-item">
+            <h3>Donation Contacts</h3>
+            <p>To donate towards the cause, please contact:</p>
+            <p>Mr. S. Nagarajan, Manager, Public Relations – 98659 07649</p>
+            <p>Mr. G. Rameshkumar, Manager, Admin, MIHC – 99941 19877</p>
+          </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+          <a href="https://forms.office.com/Pages/ResponsePage.aspx?id=CM6lTXfigEWzOHzxtefjupNeGAGwQAtOi3a1OYw18ZZURTEyUVpIRDU2UjRRWklPNFo4N1pPVjRVNS4u&origin=QRCode" class="btn" target="_blank">Register Now</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logos">
+        <img src="logo8.png" alt="Mirakle" class="footer-logo">
+        <img src="logo2.png" alt="NIA" class="footer-logo">
+        <img src="logo3.png" alt="MCET" class="footer-logo">
+        <img src="logo4.png" alt="Shakthi" class="footer-logo">
+        <img src="logo5.png" alt="NIA Schools" class="footer-logo">
+      </div>
+      
+      <div class="copyright">
+        &copy; 2025 Mirakle's Marathon | Designed for Cancer Care Awareness | Pollachi
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Function to show the selected page and hide others
+    function showPage(pageId) {
+      // Hide all pages
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => {
+        page.classList.remove('active');
+      });
+      
+      // Show the selected page
+      document.getElementById(pageId).classList.add('active');
+      
+      // Scroll to top of the page
+      window.scrollTo(0, 0);
+      
+      return false; // Prevent default link behavior
+    }
+    
+    // Countdown Timer
+    function updateCountdown() {
+      const eventDate = new Date('November 23, 2025 06:00:00').getTime();
+      const now = new Date().getTime();
+      const timeLeft = eventDate - now;
+      
+      if (timeLeft < 0) {
+        document.getElementById('days').innerText = '00';
+        document.getElementById('hours').innerText = '00';
+        document.getElementById('minutes').innerText = '00';
+        document.getElementById('seconds').innerText = '00';
+        return;
+      }
+      
+      const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+      
+      document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+      document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+      document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+      document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+    }
+    
+    // Set the home page as active by default
+    document.addEventListener('DOMContentLoaded', function() {
+      showPage('home');
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
